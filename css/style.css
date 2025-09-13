@@ -1,0 +1,735 @@
+@import url('https://fonts.googleapis.com/css2?family=Changa:wght@200..800&family=Poppins:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Changa:wght@200..800&family=Poppins:wght@400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FFF8E1;
+    width: 100%;
+}
+
+li, a {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: #f7f7f7;
+    text-decoration: none;
+}
+
+button {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: #0f0f0f;
+    text-decoration: none;
+}
+
+/* --- BAGIAN NAVBAR DISAMAKAN DENGAN GLOBAL.CSS --- */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10%;
+    background-color: #222222;
+}
+
+.logo {
+    cursor: pointer;
+    width: 100px;
+    height: auto;
+}
+
+.nav__links {
+    list-style: none;
+}
+
+.nav__links li {
+    display: inline-block;
+    padding: 0px 20px;
+}
+
+.nav__links li a {
+    position: relative;
+    transition: color 0.3s ease 0s;
+}
+
+.nav__links li a:hover {
+    color: #FBBE17;
+}
+
+.nav__links li a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: #FBBE17;
+    bottom: -5px;
+    left: 0;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease 0s;
+}
+
+.nav__links li a:hover::after {
+    transform: scaleX(1);
+}
+
+.hamburger-container {
+    display: none;
+    z-index: 110;
+}
+
+#hamburger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.hamburger-icon {
+    position: relative;
+    width: 24px;
+    height: 18px;
+}
+.hamburger-icon span {
+    display: block;
+    position: absolute;
+    height: 2px;
+    width: 100%;
+    background: white;
+    border-radius: 9px;
+    opacity: 1;
+    left: 0;
+    transform: rotate(0deg);
+    transition: .25s ease-in-out;
+}
+.hamburger-icon span:nth-child(1) { top: 0px; }
+.hamburger-icon span:nth-child(2), .hamburger-icon span:nth-child(3) { top: 8px; }
+.hamburger-icon span:nth-child(4) { top: 16px; }
+
+.hamburger-icon.open span:nth-child(1), .hamburger-icon.open span:nth-child(4) {
+    top: 8px;
+    width: 0%;
+    left: 50%;
+}
+.hamburger-icon.open span:nth-child(2) { transform: rotate(45deg); }
+.hamburger-icon.open span:nth-child(3) { transform: rotate(-45deg); }
+
+#mobile-menu {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 80%;
+    max-width: 400px;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+    padding-top: 7rem; 
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+#mobile-menu.is-active {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+#close-menu-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    color: white;
+    font-size: 2.25rem;
+    font-weight: 300;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out;
+}
+
+#close-menu-btn:hover {
+    color: #cccccc;
+}
+
+#mobile-menu ul {
+    list-style: none;
+    padding: 0 2rem;
+    width: 100%;
+}
+
+#mobile-menu ul li {
+    margin-bottom: 0.5rem;
+}
+
+.mobile-menu-link {
+    display: block;
+    padding: 12px 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-link:hover {
+    color: #FBBE17;
+}
+/* --- AKHIR DARI BAGIAN YANG DISAMAKAN --- */
+
+
+.hero .content {
+    max-width: 120rem;
+}
+
+.hero .content .text-hero{
+    display: flex;
+    flex-direction: column;
+}
+
+.hero .content .text-hero .final-checkout{
+    background-color: red;
+    color: white;
+    height: 307px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.final-checkout h4{
+    font-size: clamp(20px, 2vw, 25px);
+    margin-left: 50px
+}
+
+.final-checkout h1{
+    font-size: clamp(70px, 8vw, 100px);
+    color: #fbb917;
+    margin-left: 50px;
+}
+
+.text-hero .result{
+    display: flex;
+    width: auto;
+    height: auto;
+}
+
+.result .text-result{
+    background-color: white;
+    color: black;
+    width: clamp(560px, 50vw, 653px);
+    height: 224px;
+    margin-top: -20px;
+    margin-left: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1;
+}
+
+.goneng{
+    width: auto;
+    position: relative;
+    height: auto;
+    display: flex;
+    gap: 5px;
+}
+
+.goneng .tangan{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    left: -35px;
+    z-index: 2;
+
+    gap: 30px;
+    margin: auto;
+}
+
+.goneng .tangan .tangan1{
+    transform: rotate(90deg) scaleX(-1);
+}
+
+.goneng .tangan .tangan2{
+    transform: rotate(90deg);
+    margin-bottom: 38px;
+}
+
+.goneng .badan{
+    width: 100%;
+    height: 142px;
+    display: block;
+    position: relative;
+    transform: rotate(90deg);
+    left: -100px;
+
+    margin: auto;
+}
+
+.goneng .tangan img{
+    width: 35px;
+    height: 49.37px;
+    margin: auto 0px;
+}
+
+.text-hero .result .line-dashed{
+    border: 3px dashed red;
+    height: 172px;
+    width: clamp(500px, 45vw,586px);
+
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.text-hero .result .line-dashed h3{
+    margin: 20px;
+}
+
+.text-hero img{
+    width: clamp(414px, 45vw, 564px);
+    height: clamp(199px, 22vw, 271px);
+    margin-top: 50px;
+
+    align-self: flex-end;
+    margin-right: 50px;
+}
+
+.balok{
+    background-color: #FBBE17;
+    margin-top: -10px;
+    height: 116px;
+}
+
+.schedule-container .label{
+    background-color: #E53935;
+    text-align: center;
+    color: white;
+    height: 91px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.schedule-container .label h1{
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.schedule-container{
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.schedule-container table{
+    margin: auto;
+
+    width: 50%;
+    height: 259px;
+    border-color: #E53935;
+    border: 5;
+    table-layout: fixed;
+    
+    margin-top: 50px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.schedule-container thead tr{
+    background-color: #FBBE17;
+    border-color: #FBBE17;
+
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.schedule-container tbody{
+    border-color: #FBBE17;
+    text-align: center;
+}
+
+.schedule-container tbody tr{
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.contact{
+    margin-top: 80px;
+    width: 100%;
+}
+
+.contact .container{
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.contact h3{
+    font-size: 18px;
+    text-align: center;
+
+    width: 900px;
+    margin: 0 auto;
+}
+
+.contact img{
+    width: 100%;
+    height: 500px;
+}
+
+.container .contact-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    height: 20vw;
+    max-height: 227px;
+
+    width: 664px;
+    position: relative;
+    margin-bottom: -250px;
+    margin-top: 50px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.contact-container .header{
+    background-color: #E53935;
+    height: 100%;
+    color: white;
+    width: 40%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-container .header h1{
+    font-size: clamp(20px, 1.5vw, 30px);
+    font-weight: bold;
+}
+
+.contact-container .body{
+    background-color: white;
+    height: 100%;
+    width: 100%;
+
+    display: flex; 
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.contact-container .body h1{
+    margin-left: 40px;
+    font-size: clamp(17px, 1.6vw, 30px);
+    max-width: 90%;
+    font-weight: bold;
+
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.contact-container .body p{
+    font-size: clamp(14px, 1.2vw, 20px);
+    margin-left: 40px;
+
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+footer {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 5rem 7% 1.4rem;  
+    background-color: #222222;
+}
+
+footer .container {
+    width: 100%;
+    display: flex;
+}
+
+footer .container .logo-big img {
+    width: 300px;
+    margin-top: 1.5rem;
+    margin-left: 10rem;
+    margin-bottom: 1.8rem;
+}
+
+footer .container .info {
+    margin: auto;
+}
+
+footer .container .info h1 {
+    text-align: left;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #f7f7f7;
+}
+
+footer .container .info p {
+    text-align: left;
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    color: #f7f7f7;
+}
+
+footer h2 {
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    margin-top: 50px;
+    color: rgba(253, 253, 253, 0.7);
+}
+
+section, footer{
+    overflow: hidden;
+    white-space: wrap;
+    word-break: break-word;
+}
+
+footer h2 {
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    
+    /* --- BAGIAN RESPONSIVE NAVBAR DISAMAKAN --- */
+    .nav__links {
+        display: none; 
+    }
+
+    .hamburger-container {
+        display: block; 
+        position: absolute;
+        right: 5%;
+    }
+    
+    header {
+        padding: 10px 5%;
+        justify-content: center;
+        position: relative;
+    }
+    /* --- AKHIR BAGIAN RESPONSIVE NAVBAR --- */
+
+    .hero .content h1 {
+        font-size: 36px;  
+    }
+
+    .form-container {
+        margin-left: 0; 
+    }
+
+    .hero .content .text-hero .final-checkout{
+        height: 207px;
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero .content .text-hero .final-checkout h1{
+        font-size: clamp(30px, 8vw, 50px);
+        color: #fbb917;
+        margin-left: 0px;
+    }
+
+    .final-checkout h4{
+        font-size: clamp(10px, 2.3vw, 15px);
+        margin-left: 0px;
+    }
+
+    .text-hero{
+        align-items: center;
+        justify-content: center;
+    }
+
+    .text-hero img{
+        width: clamp(238px, 60vw, 398px);
+        height: clamp(114px, 40vw, 191px);
+        margin-top: 50px;
+
+        align-self: center;
+        margin-right: 0px;
+    }
+
+    .text-hero .text-result{
+        width: 70vw;
+        max-width: 560px;
+        height: auto;
+        margin-left: 0px;
+    }
+
+    .text-hero .result .line-dashed{
+        height: auto;
+        padding: 20px;
+        margin: 20px;
+        width: 64vw;
+        max-width:500px;
+    }
+
+    .text-hero .result .line-dashed h3{
+        margin: 20px;
+        font-size: clamp(14px, 2.8vw, 18px);
+    }
+
+    .goneng{
+        width: auto;
+    }
+
+    .goneng .tangan{
+        right: 16px;
+    }
+
+    .goneng .tangan .tangan1{
+        top: 68px;
+    }
+
+    .goneng .tangan img{
+        width: clamp(29.27px, 6vw, 35px);
+        height: clamp(41.28px, 7.5vw, 49.37px);
+    }
+
+    .goneng .tangan .tangan2{
+        bottom: 100px;
+    }
+
+    .goneng .badan{
+        width: clamp(105px, 25vw, 146px);
+        height: clamp(102px, 25vw, 142px);
+        left: -100px;
+    }
+
+    .schedule-container .balok{
+        width: 100%;
+        color: #FBBE17;
+    }
+
+    .schedule-container .label{
+        height: auto;
+        padding: 20px;
+    }
+
+    .schedule-container table {
+        width: 80%;
+        font-size: 15px;
+    }
+
+    .schedule-container thead tr{
+        font-size: 15px;
+    }
+
+    .schedule-container .label h1{
+        font-size: 20px;
+    }
+
+    .contact{
+        width: 100%;
+    }
+
+    .contact .container {
+        width: 100%;
+        margin-top: 50px;
+    }
+
+    .contact h3{
+        margin-bottom: 80px;
+        font-size: 15px;
+        padding: 20px;
+        width: 100%;
+    }
+
+    .contact .container img{
+        width: 100%;
+    }
+
+    .container .contact-container {
+        height: 400px;
+        flex-direction: column;
+        width: 80%;
+        margin-top: 20px;
+    }
+
+    .contact-container .header {
+        width: 100%;
+        height: auto;
+        padding: 30px;
+    }
+
+    .contact-container .header h1{
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .contact-container .body {
+        padding: 10px;
+        gap: 10px;
+        height: auto;
+        padding: 25px;
+        width: 100%;
+    }
+
+    .contact-container .body h1{
+        font-size: 18px;
+    }
+
+    .contact-container .body div {
+        width: 100%;
+    }
+
+    .contact-container .body p{
+       font-size: 16px;
+       width: auto;
+    }
+
+    footer .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    footer .container .logo-big img {
+        margin: 1rem 0;
+        width: 200px; 
+    }
+
+    footer .container .info h1 {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    footer .container .info p {
+        font-size: 12px; 
+        text-align: center;
+    }
+
+    footer h2 {
+        font-size: 12px; 
+    }
+}
